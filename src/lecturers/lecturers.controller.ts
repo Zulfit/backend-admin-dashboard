@@ -15,6 +15,7 @@ export class LecturersController {
 
   @Get()
   findAll() {
+    console.log('Fetching all lecturers: ', this.lecturersService.findAll());
     return this.lecturersService.findAll();
   }
 

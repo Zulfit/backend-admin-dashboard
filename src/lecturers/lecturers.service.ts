@@ -14,7 +14,9 @@ export class LecturersService {
   }
 
   findAll() {
-    return `This action returns all lecturers`;
+    return this.prisma.lecturer.findMany({
+      orderBy: { idNumber: 'asc' },
+    });
   }
 
   findOne(id: number) {
