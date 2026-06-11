@@ -14,7 +14,9 @@ export class StudentsService {
   }
 
   findAll() {
-    return this.prisma.student.findMany();
+    return this.prisma.student.findMany({
+      orderBy: { name: 'asc' },
+    });
   }
 
   findOne(id: number) {
