@@ -1,11 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { CreateLecturerDto } from './dto/create-lecturer.dto';
 import { UpdateLecturerDto } from './dto/update-lecturer.dto';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class LecturersService {
+  constructor(private readonly prisma: PrismaService) {}
+
   create(createLecturerDto: CreateLecturerDto) {
-    return 'This action adds a new lecturer';
+    return this.prisma.lecturer.create({
+      data: createLecturerDto,
+    });
   }
 
   findAll() {

@@ -1,0 +1,19 @@
+-- CreateTable
+CREATE TABLE "Lecturer" (
+    "id" SERIAL NOT NULL,
+    "name" TEXT NOT NULL,
+    "idNumber" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "course" TEXT NOT NULL,
+    "status" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Lecturer_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Lecturer_idNumber_key" ON "Lecturer"("idNumber");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Lecturer_email_key" ON "Lecturer"("email");

@@ -18,6 +18,10 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     return this.prismaClient.student;
   }
 
+  get lecturer() {
+    return this.prismaClient.lecturer;
+  }
+
   async onModuleInit() {
     await this.prismaClient.$connect();
   }

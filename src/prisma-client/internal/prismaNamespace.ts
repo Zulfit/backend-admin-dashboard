@@ -384,7 +384,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
-  Student: 'Student'
+  Student: 'Student',
+  Lecturer: 'Lecturer'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -400,7 +401,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "student"
+    modelProps: "student" | "lecturer"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -478,6 +479,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Lecturer: {
+      payload: Prisma.$LecturerPayload<ExtArgs>
+      fields: Prisma.LecturerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LecturerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LecturerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LecturerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LecturerPayload>
+        }
+        findFirst: {
+          args: Prisma.LecturerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LecturerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LecturerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LecturerPayload>
+        }
+        findMany: {
+          args: Prisma.LecturerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LecturerPayload>[]
+        }
+        create: {
+          args: Prisma.LecturerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LecturerPayload>
+        }
+        createMany: {
+          args: Prisma.LecturerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LecturerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LecturerPayload>[]
+        }
+        delete: {
+          args: Prisma.LecturerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LecturerPayload>
+        }
+        update: {
+          args: Prisma.LecturerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LecturerPayload>
+        }
+        deleteMany: {
+          args: Prisma.LecturerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LecturerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LecturerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LecturerPayload>[]
+        }
+        upsert: {
+          args: Prisma.LecturerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LecturerPayload>
+        }
+        aggregate: {
+          args: Prisma.LecturerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLecturer>
+        }
+        groupBy: {
+          args: Prisma.LecturerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LecturerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LecturerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LecturerCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -529,6 +604,20 @@ export const StudentScalarFieldEnum = {
 } as const
 
 export type StudentScalarFieldEnum = (typeof StudentScalarFieldEnum)[keyof typeof StudentScalarFieldEnum]
+
+
+export const LecturerScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  idNumber: 'idNumber',
+  email: 'email',
+  course: 'course',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LecturerScalarFieldEnum = (typeof LecturerScalarFieldEnum)[keyof typeof LecturerScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -719,6 +808,7 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   student?: Prisma.StudentOmit
+  lecturer?: Prisma.LecturerOmit
 }
 
 /* Types for Logging */

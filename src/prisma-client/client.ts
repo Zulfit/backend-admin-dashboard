@@ -44,3 +44,8 @@ export { Prisma }
  * 
  */
 export type Student = Prisma.StudentModel
+/**
+ * Model Lecturer
+ * 
+ */
+export type Lecturer = Prisma.LecturerModel

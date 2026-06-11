@@ -8,10 +8,9 @@ export class LecturersController {
   constructor(private readonly lecturersService: LecturersService) {}
 
   @Post()
-  create(@Body() createLecturerDto: CreateLecturerDto) {
+  async create(@Body() createLecturerDto: CreateLecturerDto) {
     console.log('Received data from frontend: ', createLecturerDto);
-    return {message: 'Lecturer created successfully', data: createLecturerDto};
-    // return this.lecturersService.create(createLecturerDto);
+    return this.lecturersService.create(createLecturerDto);
   }
 
   @Get()
